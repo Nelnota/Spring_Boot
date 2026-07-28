@@ -13,32 +13,38 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.nelnota.PrimeiroProjetoSpringBoot2vez.dto.ClientesDTO;
 import com.nelnota.PrimeiroProjetoSpringBoot2vez.dto.UsuarioDTO;
 import com.nelnota.PrimeiroProjetoSpringBoot2vez.service.UsuarioService;
 
 @RestController
 @RequestMapping(value = "/usuario")
 public class UsuarioController {
-	@Autowired 
+	@Autowired
 	private UsuarioService usuarioService;
 
 	@GetMapping
-	public List<UsuarioDTO> listarTodos(){
+	public List<UsuarioDTO> listarTodos() {
 		return usuarioService.ListarTodos();
 	}
-	
+
+	@GetMapping("/{id}")
+	public ResponseEntity<UsuarioDTO> buscarPorId(@PathVariable("id") Long id) {
+		return ResponseEntity.ok(usuarioService.buscarPorId(id));
+	}
+
 	@PostMapping
 	public void inserir(@RequestBody UsuarioDTO usuario) {
 		usuarioService.inserir(usuario);
 	}
-	
+
 	@PutMapping
 	public UsuarioDTO alterar(@RequestBody UsuarioDTO usuario) {
 		return usuarioService.alterar(usuario);
 	}
-	
+
 	@DeleteMapping("/{id}")
-	public ResponseEntity<Void> excluir(@PathVariable("id") Long id){
+	public ResponseEntity<Void> excluir(@PathVariable("id") Long id) {
 		usuarioService.excluir(id);
 		return ResponseEntity.ok().build();
 	}
